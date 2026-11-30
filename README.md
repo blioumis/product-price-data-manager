@@ -620,3 +620,12 @@ This repository is intended for educational and portfolio
 purposes.
 
 No open-source license is granted by this README.
+
+All rights reserved for the original student-developed implementation,
+tests and documentation.
+
+The student-developed material may not be presented as another person's
+own work or falsely attributed to someone other than its contributors.
+Reuse or redistribution requires the permission of the relevant rights
+holders, except as otherwise permitted by applicable law or the GitHub
+platform terms.
