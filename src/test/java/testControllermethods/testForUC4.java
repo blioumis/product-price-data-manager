@@ -22,10 +22,8 @@ public class testForUC4 {
 
         String iniPath = "src/main/resources/config/config.ini";
 
-        // Load the dataset before each test.
         c.initializeFromIni(iniPath, "\t");
     }
-
 
     /**
      * Verifies that product measurements can be retrieved and filtered
@@ -39,13 +37,11 @@ public class testForUC4 {
         assertNotNull(allProducts);
         assertFalse(allProducts.isEmpty());
 
-        // Select the first available product.
-        ProductDTO protoProduct = allProducts.get(0);
-        String productName = protoProduct.getName();
+        ProductDTO firstProduct = allProducts.get(0);
+        String productName = firstProduct.getName();
 
         ProductDTO allYearsForProduct = c.getProductMeasurements(productName);
 
-        // Verify that the selected product contains valid measurements.
         assertNotNull(allYearsForProduct);
         assertEquals(productName, allYearsForProduct.getName());
         assertNotNull(allYearsForProduct.getMeasurements());
@@ -68,17 +64,14 @@ public class testForUC4 {
             }
         }
 
-        // Request measurements within the valid year range.
         ProductDTO filtered = c.filterProductMeasurements(
                 productName, minYear, maxYear);
 
-        // Verify that the filtered product contains measurements.
         assertNotNull(filtered);
         assertEquals(productName, filtered.getName());
         assertNotNull(filtered.getMeasurements());
         assertFalse(filtered.getMeasurements().isEmpty());
     }
-
 
     /**
      * Verifies that a reversed year range is rejected.
@@ -91,8 +84,8 @@ public class testForUC4 {
         assertNotNull(allProducts);
         assertFalse(allProducts.isEmpty());
 
-        ProductDTO protoProduct = allProducts.get(0);
-        String productName = protoProduct.getName();
+        ProductDTO firstProduct = allProducts.get(0);
+        String productName = firstProduct.getName();
 
         ProductDTO allYearsForProduct = c.getProductMeasurements(productName);
 
@@ -126,7 +119,6 @@ public class testForUC4 {
 
             c.filterProductMeasurements(productName, wrongMin, wrongMax);
 
-            // The test must fail if the invalid range is accepted.
             fail("Expected IllegalArgumentException for a reversed year range");
 
         } catch (IllegalArgumentException e) {

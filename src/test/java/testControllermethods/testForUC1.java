@@ -25,10 +25,8 @@ public class testForUC1 {
             throw new IllegalArgumentException("iniPath error");
         }
 
-        // Initialize the controller using the original configuration file.
         c.initializeFromIni(iniPath, "\t");
     }
-
 
     /**
      * Verifies that a valid configuration file loads the dataset successfully.
@@ -36,20 +34,17 @@ public class testForUC1 {
     @Test
     public void testForUC1_HappyDay() throws Exception {
 
-        String inipath = "src/main/resources/config/config.ini";
+        String iniPath = "src/main/resources/config/config.ini";
 
-        int A = c.initializeFromIni(inipath, "\t");
+        int loadedYearCount = c.initializeFromIni(iniPath, "\t");
 
-        // At least one year must be loaded successfully.
-        assertTrue(A > 0);
+        assertTrue(loadedYearCount > 0);
 
         List<YearDTO> allYears = c.reportAllYearsAllProductPrices();
 
-        // Verify that the loaded data is available through the controller.
         assertNotNull(allYears);
         assertFalse(allYears.isEmpty());
     }
-
 
     /**
      * Verifies that an empty configuration path is rejected.
@@ -59,11 +54,10 @@ public class testForUC1 {
 
         try {
 
-            String kenoIniPath = "";
+            String emptyIniPath = "";
 
-            c.initializeFromIni(kenoIniPath, "\t");
+            c.initializeFromIni(emptyIniPath, "\t");
 
-            // The test must fail if the expected exception is not thrown.
             fail("Expected IllegalArgumentException for an empty configuration path");
 
         } catch (IllegalArgumentException e) {

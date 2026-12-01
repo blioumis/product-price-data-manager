@@ -1,4 +1,5 @@
 package testControllermethods;
+
 import dto.YearDTO;
 import java.util.List;
 
@@ -7,45 +8,45 @@ import static org.junit.Assert.*;
 import org.junit.Before;
 import org.junit.Test;
 
-
 public class testForUC3 {
-	private controller.ControllerImplementation c;
+    private controller.ControllerImplementation c;
 
-	@Before
-	public void setUp() throws Exception {
-		c = new controller.ControllerImplementation();
-		String iniPath = "src/main/resources/config/config.ini";
-		c.initializeFromIni(iniPath, "\t");
-	}
+    @Before
+    public void setUp() throws Exception {
+        c = new controller.ControllerImplementation();
+        String iniPath = "src/main/resources/config/config.ini";
+        c.initializeFromIni(iniPath, "\t");
+    }
 
-	@Test
-	public void testForUC1_HappyDay() throws Exception{
-		List<YearDTO> allYears = c.listYears();
-		assertNotNull(allYears);
-		assertFalse(allYears.isEmpty()); // na yparxei ena etos toulaxiston
-		int protoEtos= allYears.get(0).getYear(); 
-		YearDTO epilegmenoEtos = c.getYearMeasurements(protoEtos); // apo to proto etos poy yparxei sti lista kanoyme proboli timon
-		
-		assertNotNull(epilegmenoEtos);
-		assertEquals(protoEtos, epilegmenoEtos.getYear());
-		assertNotNull(epilegmenoEtos.getMeasurements()); // na min einai null oi metriseis
-		assertFalse(epilegmenoEtos.getMeasurements().isEmpty());  // na min einai kenes oi metriseis
-	}
-	
-	@Test
-	public void testForUC1_RainyDay(){
-		List<YearDTO> allYears = c.listYears();
-		assertNotNull(allYears);
-		assertFalse(allYears.isEmpty()); // na yparxei ena etos toulaxiston
-		int etos= allYears.get(0).getYear(); 
-		for(YearDTO y : allYears) {
-			if(y.getYear()> etos) {
-				etos = y.getYear();
-			}
-		}
-		int miEgkuroEtos= etos +1;
-		YearDTO akuroEtos = c.getYearMeasurements(miEgkuroEtos);
-		
-		assertNull(akuroEtos);
-	}
+    @Test
+    public void testForUC3_HappyDay() throws Exception {
+        List<YearDTO> allYears = c.listYears();
+        assertNotNull(allYears);
+        assertFalse(allYears.isEmpty());
+        int firstYear = allYears.get(0).getYear();
+        YearDTO selectedYear = c.getYearMeasurements(firstYear);
+
+        assertNotNull(selectedYear);
+        assertEquals(firstYear, selectedYear.getYear());
+        assertNotNull(selectedYear.getMeasurements());
+        assertFalse(selectedYear.getMeasurements().isEmpty());
+    }
+
+    @Test
+    public void testForUC3_RainyDay() {
+        List<YearDTO> allYears = c.listYears();
+        assertNotNull(allYears);
+        assertFalse(allYears.isEmpty());
+        int latestYear = allYears.get(0).getYear();
+        for (YearDTO year : allYears) {
+            if (year.getYear() > latestYear) {
+                latestYear = year.getYear();
+            }
+        }
+        // Choose a year beyond the latest year in the dataset.
+        int invalidYear = latestYear + 1;
+        YearDTO missingYear = c.getYearMeasurements(invalidYear);
+
+        assertNull(missingYear);
+    }
 }

@@ -31,7 +31,6 @@ public class testForControllerRegression {
     @Rule
     public TemporaryFolder folder = new TemporaryFolder();
 
-
     /**
      * Creates a temporary UTF-8 data file for testing.
      */
@@ -43,7 +42,6 @@ public class testForControllerRegression {
 
         return file;
     }
-
 
     /**
      * Loads the original academic dataset using the controller factory.
@@ -59,7 +57,6 @@ public class testForControllerRegression {
         return c;
     }
 
-
     /**
      * Calculates the total number of appearances from a report.
      */
@@ -74,7 +71,6 @@ public class testForControllerRegression {
         return total;
     }
 
-
     /**
      * Verifies that the original dataset produces the same results
      * after the controller improvements.
@@ -84,10 +80,8 @@ public class testForControllerRegression {
 
         IController c = loadOriginalData();
 
-        // Verify the number of products with price columns.
         assertEquals(31, c.listProducts().size());
 
-        // Verify the total number of product appearances.
         assertEquals(610,
                 totalAppearances(c.computeTop10ProductAppearances()));
 
@@ -95,14 +89,12 @@ public class testForControllerRegression {
         assertEquals(546,
                 totalAppearances(c.computeTop10CategoryAppearances()));
 
-        // Verify the original product and category highlight counts.
         assertEquals(64,
                 c.reportProductHighlights("Gold").size());
 
         assertEquals(128,
                 c.reportCategoryHighlights("PreciousMetals").size());
     }
-
 
     /**
      * Verifies that special regex characters can be used
@@ -111,7 +103,6 @@ public class testForControllerRegression {
     @Test
     public void testLiteralDelimiter() throws Exception {
 
-        // The pipe character must be treated as a literal delimiter.
         Path file = writeFile("prices.txt",
                 "year|Gold|Silver",
                 "2020|12.5|3.5");
@@ -120,17 +111,14 @@ public class testForControllerRegression {
 
         c.loadFile(file.toString(), "|");
 
-        // Verify that both product measurements were loaded.
         assertEquals(2,
                 c.getYearMeasurements(2020).getMeasurements().size());
 
-        // Verify that the numerical value was parsed correctly.
         assertEquals(12.5,
                 c.getProductMeasurements("Gold")
                         .getMeasurements().get(0).getValue(),
                 0.001);
     }
-
 
     /**
      * Verifies support for quoted CSV fields, embedded commas
@@ -147,21 +135,17 @@ public class testForControllerRegression {
 
         c.loadFile(file.toString(), ",");
 
-        // Verify that UTF-8 product names are preserved.
         assertEquals(2.5,
                 c.getProductMeasurements("Café")
                         .getMeasurements().get(0).getValue(),
                 0.001);
 
-        // Verify that commas inside quoted fields are preserved.
         assertEquals("Café, market news",
                 c.reportProductHighlights("Café").get(0).getHeadline());
 
-        // Verify the association between products and their headlines.
         assertEquals("Gold rises",
                 c.reportProductHighlights("Gold").get(0).getHeadline());
     }
-
 
     /**
      * Verifies that unknown product names are not incorrectly
@@ -188,7 +172,6 @@ public class testForControllerRegression {
                 c.reportProductHighlights("GoldCoin").get(0).getHeadline());
     }
 
-
     /**
      * Verifies that modifying a returned YearDTO does not modify
      * the controller's internal Top-10 and headline lists.
@@ -203,11 +186,9 @@ public class testForControllerRegression {
         int originalSize = year.getTop10Aliases().size();
         int originalHeadlines = year.getTop10Headlines().size();
 
-        // Attempt to modify the lists returned by the DTO.
         year.getTop10Aliases().clear();
         year.getTop10Headlines().clear();
 
-        // The original controller data must remain unchanged.
         assertEquals(originalSize,
                 c.getYearMeasurements(1960).getTop10Aliases().size());
 

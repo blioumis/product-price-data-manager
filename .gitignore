@@ -38,3 +38,6 @@ desktop.ini
 
 # Original UMLMark diagram files
 *.umlc
+
+# Editable UML diagram files (local only)
+docs/diagrams/*.drawio

@@ -187,6 +187,48 @@ implementation.
 ControllerImplementation contains the business logic responsible
 for loading, processing, filtering and analyzing product data.
 
+### UML Design Diagrams
+
+The following five UML diagrams reconstruct the software design diagrams
+from the original academic report and reflect the current Java source code.
+They document the provided application architecture and the student-developed
+backend implementation. Selected Swing implementation details are omitted
+for readability.
+
+#### Package Diagram
+
+Shows the dependencies between the five application packages.
+
+![Package Diagram](docs/diagrams/package-diagram.svg)
+
+#### Controller Class Diagram
+
+Shows the controller interface, its implementation, and the factory
+responsible for creating controller instances.
+
+![Controller Class Diagram](docs/diagrams/controller-class-diagram.svg)
+
+#### DTO Class Diagram
+
+Shows all seven DTO classes and the associations of YearDTO and ProductDTO
+with MeasurementDTO.
+
+![DTO Class Diagram](docs/diagrams/dto-class-diagram.svg)
+
+#### GUI Class Diagram
+
+Shows MainFrame, the functional Swing panels, their table models and
+the controller interface used to access backend operations.
+
+![GUI Class Diagram](docs/diagrams/gui-ui-class-diagram.svg)
+
+#### Client and Backend Collaboration Diagram
+
+Shows how AppMain, MainFrame and CliDemo collaborate with the controller
+interface, factory, implementation and selected DTO classes.
+
+![Client and Backend Collaboration Diagram](docs/diagrams/clients-collaboration-diagram.svg)
+
 ## Backend Implementation
 
 The main implementation is located in:
@@ -298,17 +340,17 @@ boundaries established by these provided components.
 
 The academic project was organized around nine functional use cases.
 
-| ID | Use Case |
-| --- | --- |
-| UC1 | Initialization from a configuration file |
-| UC2 | Display all product prices |
-| UC3 | Display product prices by year |
-| UC4 | Display and filter prices by product |
-| UC5 | Product highlights |
-| UC6 | Category highlights |
-| UC7 | Product statistics |
-| UC8 | Top-10 product appearances |
-| UC9 | Top-10 category appearances |
+| ID | Use Case | Backend Methods |
+| --- | --- | --- |
+| UC1 | Initialization from a configuration file | `initializeFromIni()`, `loadFile()` (direct loading alternative) |
+| UC2 | Display all product prices | `reportAllYearsAllProductPrices()` |
+| UC3 | Display product prices by year | `listYears()`, `getYearMeasurements()` |
+| UC4 | Display and filter prices by product | `listProducts()`, `getProductMeasurements()`, `filterProductMeasurements()` |
+| UC5 | Product highlights | `reportProductHighlights()` |
+| UC6 | Category highlights | `reportCategoryHighlights()` |
+| UC7 | Product statistics | `computeProductStats()` |
+| UC8 | Top-10 product appearances | `computeTop10ProductAppearances()` |
+| UC9 | Top-10 category appearances | `computeTop10CategoryAppearances()` |
 
 Each use case was associated with corresponding backend methods
 and automated test scenarios.
@@ -478,6 +520,7 @@ The project demonstrates experience with:
 ```text
 product-price-data-manager/
 ├── docs/
+│   ├── diagrams/
 │   └── screenshots/
 ├── src/
 │   ├── main/

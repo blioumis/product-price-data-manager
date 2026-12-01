@@ -21,10 +21,8 @@ public class testForUC6 {
 
         String iniPath = "src/main/resources/config/config.ini";
 
-        // Load the dataset before each test.
         c.initializeFromIni(iniPath, "\t");
     }
-
 
     /**
      * Verifies that highlights are returned for an existing category.
@@ -32,28 +30,25 @@ public class testForUC6 {
     @Test
     public void testForUC6_HappyDay() throws Exception {
 
-        String katigoriaEnergy = "Energy";
+        String energyCategory = "Energy";
 
         List<CategoryHighlightDTO> highlights =
-                c.reportCategoryHighlights(katigoriaEnergy);
+                c.reportCategoryHighlights(energyCategory);
 
-        // The selected category must contain highlight records.
         assertNotNull(highlights);
         assertFalse(highlights.isEmpty());
 
-        // Validate the year, product and headline of each result.
-        for (CategoryHighlightDTO h : highlights) {
+        for (CategoryHighlightDTO highlight : highlights) {
 
-            assertTrue(h.getYear() > 0);
+            assertTrue(highlight.getYear() > 0);
 
-            assertNotNull(h.getProduct());
-            assertFalse(h.getProduct().trim().isEmpty());
+            assertNotNull(highlight.getProduct());
+            assertFalse(highlight.getProduct().trim().isEmpty());
 
-            assertNotNull(h.getHeadline());
-            assertFalse(h.getHeadline().trim().isEmpty());
+            assertNotNull(highlight.getHeadline());
+            assertFalse(highlight.getHeadline().trim().isEmpty());
         }
     }
-
 
     /**
      * Verifies that an unknown category returns an empty highlights list.
@@ -61,12 +56,11 @@ public class testForUC6 {
     @Test
     public void testForUC6_RainyDay() throws Exception {
 
-        String akurhkatigoria = "akurhkatigoria";
+        String unknownCategory = "nonexistentCategory";
 
         List<CategoryHighlightDTO> highlights =
-                c.reportCategoryHighlights(akurhkatigoria);
+                c.reportCategoryHighlights(unknownCategory);
 
-        // Unknown categories must not produce highlight records.
         assertNotNull(highlights);
         assertTrue(highlights.isEmpty());
     }
